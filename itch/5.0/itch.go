@@ -34,6 +34,7 @@ const (
 	MESSAGE_TRADE_BROKEN         uint8 = 'B'
 	MESSAGE_NOII                 uint8 = 'I'
 	MESSAGE_RPII                 uint8 = 'N'
+	MESSAGE_DIRECT_LISTING       uint8 = 'O'
 
 	// Message lengths are fixed sized.
 	stockTradingActionSize  = 25
@@ -55,6 +56,7 @@ const (
 	tradeBrokenSize         = 19
 	noiiSize                = 50
 	rpiiSize                = 20
+	directListingSize       = 48
 )
 
 var (
@@ -254,6 +256,8 @@ func getMessageSize(msgType byte) int {
 		return noiiSize
 	case MESSAGE_RPII:
 		return rpiiSize
+	case MESSAGE_DIRECT_LISTING:
+		return directListingSize
 	default:
 		return 0
 	}
@@ -305,6 +309,8 @@ func parseData(msgType byte, data []byte) (ItchMessage, error) {
 		return ParseNoii(data)
 	case MESSAGE_RPII:
 		return ParseRpii(data)
+	case MESSAGE_DIRECT_LISTING:
+		return ParseDirectListing(data)
 	default:
 		return nil, NewInvalidPacketType(msgType)
 	}
