@@ -1,9 +1,7 @@
 package itch
 
 import (
-	"bytes"
 	"encoding/binary"
-	"unicode"
 
 	"github.com/quagmt/udecimal"
 )
@@ -14,7 +12,6 @@ func bytesToPrice(data []byte, precision uint8) (udecimal.Decimal, error) {
 	// where the precision defines the number of decimal places.
 	// For example, a field flagged as Price (4) has an implied 4 decimal places.
 	// The maximum value of price (4) in TotalViewITCH is 200,000.0000 (decimal, 77359400 hex)
-	data = bytes.TrimLeftFunc(data, unicode.IsSpace)
 	value := binary.BigEndian.Uint64(append(make([]byte, 8-len(data)), data...))
 	return udecimal.NewFromUint64(value, precision)
 }

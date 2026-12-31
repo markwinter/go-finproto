@@ -46,27 +46,36 @@ func Test_bytesToPrice(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name: "test correct convert precision 4 with right padded zeroes",
+			name: "precision 4 with one leading zero",
 			args: args{
-				data:      []byte{0x20, 0x03, 0x45, 0xE4},
+				data:      []byte{0x00, 0x03, 0x45, 0xE4},
 				precision: 4,
 			},
 			want:    udecimal.MustParse("21.4500"),
 			wantErr: false,
 		},
 		{
-			name: "test correct convert precision 4 with left padded spaces",
+			name: "precision 4 with a significant leading 0x20 byte",
 			args: args{
-				data:      []byte{0x20, 0x20, 0x3A, 0x98},
+				data:      []byte{0x20, 0x03, 0x45, 0xE4},
+				precision: 4,
+			},
+			want:    udecimal.MustParse("53708.5412"),
+			wantErr: false,
+		},
+		{
+			name: "precision 4 with two leading zeroes",
+			args: args{
+				data:      []byte{0x00, 0x00, 0x3A, 0x98},
 				precision: 4,
 			},
 			want:    udecimal.MustParse("1.5000"),
 			wantErr: false,
 		},
 		{
-			name: "test correct convert precision 8 with left padded spaces",
+			name: "precision 8 with three leading zeroes",
 			args: args{
-				data:      []byte{0x20, 0x20, 0x20, 0x7F, 0x04, 0x99, 0x44, 0x80},
+				data:      []byte{0x00, 0x00, 0x00, 0x7F, 0x04, 0x99, 0x44, 0x80},
 				precision: 8,
 			},
 			want:    udecimal.MustParse("5455.38000000"),
@@ -109,30 +118,39 @@ func Test_priceToBytes(t *testing.T) {
 			wantErr: false,
 		},
 		{
-			name: "test correct convert precision 4 with right padded zeroes",
+			name: "precision 4 with one leading zero",
 			args: args{
 				price:     udecimal.MustParse("21.4500"),
+				precision: 4,
+			},
+			want:    []byte{0x00, 0x03, 0x45, 0xE4},
+			wantErr: false,
+		},
+		{
+			name: "precision 4 with a significant leading 0x20 byte",
+			args: args{
+				price:     udecimal.MustParse("53708.5412"),
 				precision: 4,
 			},
 			want:    []byte{0x20, 0x03, 0x45, 0xE4},
 			wantErr: false,
 		},
 		{
-			name: "test correct convert precision 4 with left padded spaces",
+			name: "precision 4 with two leading zeroes",
 			args: args{
 				price:     udecimal.MustParse("1.5000"),
 				precision: 4,
 			},
-			want:    []byte{0x20, 0x20, 0x3A, 0x98},
+			want:    []byte{0x00, 0x00, 0x3A, 0x98},
 			wantErr: false,
 		},
 		{
-			name: "test correct convert precision 8 with left padded spaces",
+			name: "precision 8 with three leading zeroes",
 			args: args{
 				price:     udecimal.MustParse("5455.38000000"),
 				precision: 8,
 			},
-			want:    []byte{0x20, 0x20, 0x20, 0x7F, 0x04, 0x99, 0x44, 0x80},
+			want:    []byte{0x00, 0x00, 0x00, 0x7F, 0x04, 0x99, 0x44, 0x80},
 			wantErr: false,
 		},
 	}

@@ -10,10 +10,7 @@ import (
 )
 
 func TestMakeAndParseIpoQuotation(t *testing.T) {
-	loc, _ := time.LoadLocation("Europe/London")
-	now := time.Now()
-	midnight := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, loc)
-	timeSinceMidnight := now.Sub(midnight).Truncate(time.Second)
+	const timeSinceMidnight = 9*time.Hour + 30*time.Minute + 17*time.Second
 
 	manual := IpoQuotation{
 		StockLocate:    0,
