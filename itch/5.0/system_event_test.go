@@ -9,10 +9,7 @@ import (
 )
 
 func TestMakeAndParseSystemEvent(t *testing.T) {
-	loc, _ := time.LoadLocation("Europe/London")
-	now := time.Now()
-	midnight := time.Date(now.Year(), now.Month(), now.Day(), 0, 0, 0, 0, loc)
-	timeSinceMidnight := now.Sub(midnight)
+	const timeSinceMidnight = 4*time.Hour + 245942*time.Nanosecond
 
 	manual := SystemEvent{
 		StockLocate:    0,
